@@ -69,6 +69,7 @@
                     <tr>
                         <th class="ps-3" style="width: 50px;">No</th>
                         {{-- TODO 9: Tambahkan header kolom Sampul --}}
+                        <th style="width: 90px;">Sampul</th>
                         <th>Judul Buku</th>
                         <th>Penulis</th>
                         <th>Penerbit</th>
@@ -80,8 +81,15 @@
                 <tbody>
                     @forelse($buku as $index => $item)
                         <tr>
-                            <td class="ps-3 text-muted">{{ $buku->firstItem() + $index }}</td>
+                            <td class="ps-3 text-muted">{{ $buku->first Item() + $index }}</td>
                             {{-- TODO 9: Tampilkan thumbnail sampul buku ($item->cover) jika ada menggunakan asset('storage/' . $item->cover) --}}
+                           <td>
+                                @if($item->cover)
+                                    <img src="{{ asset('storage/' . $item->cover) }}" alt="{{ $item->judul }}" class="img-thumbnail" style="width: 60px; height: 80px; object-fit: cover;">
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
                             <td class="fw-semibold text-dark">{{ $item->judul }}</td>
                             <td>{{ $item->penulis }}</td>
                             <td>{{ $item->penerbit }}</td>
